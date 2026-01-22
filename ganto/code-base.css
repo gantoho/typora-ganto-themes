@@ -1,0 +1,54 @@
+/* Shared Code Styles for Ganto Theme */
+
+/* Inline Code */
+code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background-color: var(--code-inline-bg);
+    padding: 0.2em 0.4em;
+    border-radius: 3px;
+    color: var(--code-inline-color);
+}
+
+/* Code Blocks */
+.md-fences {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background-color: var(--code-block-bg);
+    border-radius: 6px;
+    padding: 1em;
+    margin-bottom: var(--block-margin-y);
+    border: 1px solid var(--code-block-border);
+    line-height: 1.45;
+    color: var(--code-block-text-color);
+}
+
+.md-fences .code-tooltip {
+    background-color: var(--code-block-bg);
+    border: 1px solid var(--code-block-border);
+    border-bottom: none;
+    border-radius: 4px 4px 0 0;
+    color: var(--code-block-text-color);
+}
+
+/* Active Line in Code Block */
+.CodeMirror-activeline-background {
+    background: var(--active-line-bg);
+}
+
+/* Cursor */
+.CodeMirror-cursor {
+    border-left: 2px solid var(--ganto-primary);
+}
+
+/* Code Block Selection */
+.CodeMirror-selected,
+.CodeMirror-selectedtext {
+    background: var(--selection-bg) !important;
+}
+
+.CodeMirror-line::selection, 
+.CodeMirror-line > span::selection, 
+.CodeMirror-line > span > span::selection {
+    background: var(--selection-bg);
+}

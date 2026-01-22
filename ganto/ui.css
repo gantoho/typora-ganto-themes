@@ -1,0 +1,194 @@
+/* Base Layout Styles */
+html {
+    font-size: var(--base-font-size);
+}
+
+body {
+    font-family: var(--font-sans);
+    color: var(--text-color);
+    background: var(--bg-color);
+    line-height: var(--line-height);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Optimize performance by using containment where possible */
+#write {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: var(--content-padding);
+    padding-bottom: 100px;
+    contain: content; /* CSS Containment for performance */
+}
+
+a {
+    color: var(--ganto-primary);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Text Selection */
+::selection {
+    background: var(--selection-bg);
+    color: inherit;
+}
+
+/* Sidebar */
+#typora-sidebar {
+    background-color: var(--side-bar-bg-color);
+    border-right: var(--window-border);
+    font-size: 14px;
+}
+
+.file-list-item {
+    border-bottom: 1px solid transparent;
+}
+
+/* Sidebar Active State (File List & File Tree) */
+
+/* 1. File List Mode (Flat) */
+.file-list-item.active {
+    background-color: var(--active-file-bg-color);
+    box-shadow: inset 4px 0 0 0 var(--active-file-border);
+    border-left: none; /* Ensure no physical border */
+    color: var(--active-file-text-color);
+}
+
+/* 2. File Tree Mode */
+.file-library-node.active > .file-node-content {
+    background-color: var(--active-file-bg-color);
+    box-shadow: inset 4px 0 0 0 var(--active-file-border);
+    border-left: none; /* Ensure no physical border */
+    color: var(--active-file-text-color);
+}
+
+/* 3. Conflict Resolution */
+/* Remove default borders that might conflict (e.g., #777 from base themes) */
+.file-node-content {
+    border-left: 4px solid transparent; /* Ensure a base state */
+}
+
+/* Ensure no other element gets the border in tree mode */
+.file-library-node.active,
+.file-library-node.active .file-node-background {
+    border-left: none !important;
+}
+
+/* Specifically target the element that might be holding the #777 border and clear it */
+.file-node-content.active {
+    border-left-color: transparent; 
+}
+
+/* But wait, if .file-node-content.active IS the element we want to style in some cases? 
+   Actually, in tree mode, .file-library-node is active, and we style the child .file-node-content.
+   In list mode, .file-list-item is active.
+   So .file-node-content.active might be a residual state or used by Typora internally. 
+   If we set it to transparent, we are safe as long as our .file-library-node.active > .file-node-content selector wins.
+   Our selector (class + class > class) has specificity 0-3-0.
+   .file-node-content.active has specificity 0-2-0.
+   So our border-left color should win if they target the same element.
+   
+   If the #777 is on .file-node-content directly via a single class or ID, we need to beat it.
+   Let's ensure our border color overrides everything.
+*/
+
+
+.file-list-item:hover,
+.file-library-node:not(.active) > .file-node-content:hover {
+    background-color: var(--item-hover-bg-color);
+}
+
+.file-node-content:hover .file-node-icon,
+.file-node-content:hover .file-node-title {
+    color: var(--ganto-primary);
+}
+
+/* Sidebar Outline */
+.outline-item {
+    padding-top: 3px;
+    padding-bottom: 3px;
+    border-left: 4px solid transparent;
+}
+
+.outline-item:hover {
+    background-color: var(--item-hover-bg-color);
+}
+
+.outline-active,
+.outline-item-active {
+    background-color: var(--outline-active-bg-color);
+    border-left-color: var(--active-file-border);
+    color: var(--active-file-text-color);
+    font-weight: 700;
+}
+
+/* Headers */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--heading-text-color);
+    margin-top: var(--heading-margin-top);
+    margin-bottom: var(--heading-margin-bottom);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: 2.25em;
+    border-bottom: 2px solid var(--heading-border-color);
+    padding-bottom: 0.3em;
+}
+
+h2 {
+    font-size: 1.75em;
+    border-bottom: 1px solid var(--heading-border-color);
+    padding-bottom: 0.3em;
+}
+
+h3 { font-size: 1.5em; }
+h4 { font-size: 1.25em; }
+h5 { font-size: 1.1em; }
+h6 { font-size: 1em; color: var(--ganto-secondary); }
+
+/* Blockquotes */
+blockquote {
+    border-left: 4px solid var(--ganto-primary);
+    margin: var(--block-margin-y) 0;
+    padding: 0.5em 1em;
+    color: var(--ganto-secondary);
+    background-color: var(--blockquote-bg);
+}
+
+/* Tables */
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: var(--block-margin-y) 0;
+}
+
+th, td {
+    border: 1px solid var(--table-border-color);
+    padding: 8px 12px;
+}
+
+th {
+    background-color: var(--table-header-bg);
+    font-weight: 600;
+}
+
+tr:nth-child(even) {
+    background-color: var(--table-row-even-bg);
+}
+
+/* Checkboxes */
+.task-list-item input {
+    margin-right: 0.5em;
+}
+
+/* Horizontal Rule */
+hr {
+    height: 2px;
+    background-color: var(--hr-color);
+    border: none;
+    margin: 2em 0;
+}

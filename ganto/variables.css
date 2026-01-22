@@ -1,0 +1,25 @@
+:root {
+    /* Shared Color Palette */
+    --ganto-primary: #02e0d3;
+    --ganto-primary-rgb: 2, 224, 211; /* Helper for rgba usage */
+    --ganto-success: #28a745;
+    --ganto-info: #17a2b8;
+    --ganto-warning: #ffc107;
+    --ganto-danger: #dc3545;
+    
+    /* Shared Typography */
+    --font-sans: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-serif: Georgia, "Times New Roman", serif;
+    --font-mono: "Fira Code", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+    --base-font-size: 15px; /* Compact font size */
+    --line-height: 1.5;     /* Compact line height */
+    
+    /* Shared Layout & Spacing (Compact) */
+    --max-width: 900px;
+    --sidebar-width: 250px;
+    --content-padding: 20px;
+    --block-margin-y: 1em;
+    --heading-margin-top: 1.2em;
+    --heading-margin-bottom: 0.4em;
+    --list-indent: 1.8em;
+}

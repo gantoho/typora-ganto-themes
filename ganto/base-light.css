@@ -1,0 +1,40 @@
+:root {
+    /* Color Palette - Ganto Theme (Light) */
+    
+    --ganto-secondary: #6c757d;
+    --ganto-light: #f8f9fa;
+    --ganto-dark: #343a40;
+
+    /* Semantic Colors */
+    --heading-text-color: var(--ganto-dark);
+    --heading-border-color: #e1e4e8;
+    --hr-color: #e1e4e8;
+
+    /* Base Colors */
+    --bg-color: #ffffff;
+    --text-color: #333333;
+    --side-bar-bg-color: #f5f5f5;
+    --item-hover-bg-color: #e6e6e6;
+    --control-text-color: #555555;
+    --control-text-hover-color: #333333;
+    --window-border: 1px solid #ddd;
+    
+    /* Selection & Active States */
+    --selection-bg: rgba(var(--ganto-primary-rgb), 0.2);
+    --active-file-bg-color: rgba(var(--ganto-primary-rgb), 0.1);
+    --active-file-text-color: #222; 
+    --active-file-border: var(--ganto-primary);
+    --outline-active-bg-color: rgba(var(--ganto-primary-rgb), 0.2);
+
+    /* UI Specific Colors */
+    --table-border-color: #ddd;
+    --table-header-bg: #f8f9fa;
+    --table-row-even-bg: #fafafa;
+    --blockquote-bg: #f8f9fa;
+    --code-inline-bg: rgba(27, 31, 35, 0.05);
+    --code-block-bg: #f6f8fa;
+    --code-block-border: #e1e4e8;
+    --code-inline-color: var(--ganto-danger);
+    --code-block-text-color: inherit;
+    --active-line-bg: rgba(0, 0, 0, 0.03);
+}
